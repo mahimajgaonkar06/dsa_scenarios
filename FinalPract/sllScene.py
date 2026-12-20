@@ -74,6 +74,7 @@ class library:
             if temp.id==id:
                 temp.price=price
                 print("updated")
+                return
             temp=temp.next
 
         print("id not found")
