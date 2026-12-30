@@ -58,7 +58,7 @@ class hospitalqueue:
         print("not found")
 
     def count_pat(self):
-        count=0
+    
         if len(self.queue)==0:
             print("no patients")
         else:

@@ -1,9 +1,18 @@
+part = 0
+comp = 0
+
 def merge_sort(a):
+    global part, comp
+
     if len(a) > 1:
         mid = len(a) // 2
 
         left = a[:mid]
         right = a[mid:]
+
+        part += 1
+
+        print("Partition:", left, right)
 
         merge_sort(left)
         merge_sort(right)
@@ -13,6 +22,8 @@ def merge_sort(a):
         k = 0
 
         while i < len(left) and j < len(right):
+            comp += 1
+
             if left[i] < right[j]:
                 a[k] = left[i]
                 i += 1
@@ -33,7 +44,11 @@ def merge_sort(a):
 
 
 a = [28, 17, 44, 5, 10, 81, 11]
-print("original array: ",a)
+
+print("Original Array:", a)
+
 merge_sort(a)
 
 print("Sorted Array:", a)
+print("No. of Partitions:", part)
+print("No. of Comparisons:", comp)
